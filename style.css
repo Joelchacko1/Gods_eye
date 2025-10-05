@@ -1,0 +1,325 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+  /* FIXED: Set global background to the contact slide color and white text */
+  background: #383838; 
+  color: #ffffff; 
+}
+
+/* --- Navigation Bar --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #4d4c4c; /* Darker navigation for better contrast */
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+nav img {
+  height: 40px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  background: #e53935;
+}
+
+/* --- Sections --- */
+section {
+  min-height: 100vh;
+  padding: 120px 50px 50px;
+  text-align: center;
+  /* Sections no longer need opaque backgrounds as body is solid dark */
+  background-color: transparent; 
+  color: #ffffff; /* Ensure text remains white */
+}
+
+#home {
+  /* Home section: Keep original image but adjust gradient overlay to blend */
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), /* Softer dark overlay */
+            url(images/crowd.jpeg) center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  align-items: center;
+  position: relative;
+  padding: 120px 50px 50px;
+}
+
+/* Text Container Styling - Push text to the top */
+.home-text-container {
+    margin-top: 50px; 
+    text-align: center;
+    width: 100%;
+}
+
+#home h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+/* Button styles */
+.btn {
+  padding: 12px 25px;
+  font-size: 1em;
+  border: none;
+  cursor: pointer;
+  margin: 10px 0;
+  border-radius: 5px;
+  transition: 0.3s;
+  width: 150px;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Red button style applied to all three buttons */
+.red-btn { 
+  background: #e53935;
+  color: white;
+}
+
+.red-btn:hover {
+  background: #c62828;
+}
+
+.layout-btn {
+    background: #e53935;
+    color: white;
+}
+.layout-btn:hover {
+    background: #c62828;
+}
+
+/* Center buttons container */
+.center-buttons {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* --- ABOUT US SECTION STYLING --- */
+#about {
+    /* FIXED: Set background to transparent to inherit body color */
+    background: transparent;
+    box-shadow: none; /* Remove shadows as there is no light background */
+}
+#about h2 {
+    color: #e53935;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #555; /* Darker border */
+    padding-bottom: 10px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+#about p {
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.8;
+    font-size: 1.1em;
+    text-align: left;
+    color: #ffffff; /* Ensure text is visible white */
+}
+
+/* --- FEATURES SECTION STYLING --- */
+#features {
+    /* FIXED: Set background to a slightly different dark shade for contrast */
+    background: #333333; 
+    background-image: none; /* Remove subtle light pattern */
+}
+#features h2 {
+    color: #ffffff;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: left;
+}
+.content-box {
+    padding: 30px;
+    border-radius: 12px;
+    background: #495057; /* Dark card color */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5); /* Stronger dark shadow */
+    transition: transform 0.3s;
+}
+.content-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.7);
+}
+.content-box h3 {
+    color: #ffffff; /* White heading */
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    border-left: 4px solid #e53935;
+    padding-left: 10px;
+}
+.content-box p {
+    color: #cccccc; /* Light gray paragraph text */
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+
+/* --- CONTACT SECTION STYLING (Maintains current look) --- */
+#contact {
+    background: #383838; 
+    color: #ffffff; 
+    padding-bottom: 80px;
+}
+#contact h2 {
+    color: #e53935;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+#contact p {
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.6;
+    color: #ffffff; 
+}
+#contact .content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.content-box{
+    /* Already defined above for contact/features boxes */
+}
+#contact .content-box {
+    background: #495057; 
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5); 
+    color: #ffffff;
+    border-left: 4px solid #e53935;
+    padding-left: 21px;
+}
+#contact .content-box h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+#contact .content-box p {
+    color: #cccccc; 
+    font-size: 0.95em;
+}
+#contact .content-box a {
+    color: #e53935; 
+    text-decoration: none;
+}
+#contact .content-box a:hover {
+    text-decoration: underline;
+    color: #ff9999;
+}
+
+
+/* Footer */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- STYLES FOR THE NEW LAYOUT PAGE --- */
+
+.page-container {
+  padding: 120px 50px 50px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+#layout-uploader h1 {
+  font-size: 2.8em;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+#layout-uploader .subtitle {
+  font-size: 1.1em;
+  color: #cccccc;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* The main box for uploading and displaying */
+.upload-container {
+  background-color: #495057;
+  border: 2px dashed #888;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 900px; /* Can be larger now */
+  width: 100%;
+  margin: 40px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-container.drag-over {
+  border-color: #e53935;
+  background-color: #5a626a;
+}
+
+.upload-prompt { text-align: center; color: #cccccc; }
+.upload-prompt .upload-icon { width: 50px; height: 50px; margin: 0 auto 20px auto; color: #aaaaaa; }
+.upload-prompt h3 { font-size: 1.5em; color: #ffffff; margin-bottom: 10px; }
+.upload-prompt p { margin-bottom: 25px; }
+
+/* The single image preview/result element */
+#image-preview {
+  max-width: 100%;
+  max-height: 600px;
+  border-radius: 8px;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+.re-upload-section {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.hidden { display: none !important; }

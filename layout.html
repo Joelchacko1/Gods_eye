@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout Analysis - Crowd Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout_style.css"> </head>
+<body>
+  <nav>
+    <a href="index.html"><img src="images/logo.png" alt="Logo"></a>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <section id="layout-uploader">
+      <h1>Venue Layout Analysis</h1>
+      <p class="subtitle">Upload an image of your event map. The original preview will be replaced by the AI-generated schematic.</p>
+
+      <div class="upload-container" id="upload-container">
+        <img src="" alt="Image Preview" id="image-preview" class="hidden">
+
+        <div class="upload-prompt" id="upload-prompt">
+          <div class="upload-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          </div>
+          <h3>Upload Your Layout</h3>
+          <p>Drag & drop your file here, or click to browse</p>
+          <label for="file-upload" class="btn red-btn">Choose Image</label>
+        </div>
+      </div>
+
+      <div class="re-upload-section hidden" id="re-upload-section">
+        <label for="file-upload" class="btn red-btn">Change Image</label>
+        <button type="submit" class="btn red-btn">Analyze Layout</button>
+      </div>
+
+      <input type="file" id="file-upload" accept="image/*" hidden>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Crowd Management System | All rights reserved.</p>
+  </footer>
+
+  <script>
+    const uploadContainer = document.getElementById('upload-container');
+    const fileInput = document.getElementById('file-upload');
+    const imagePreview = document.getElementById('image-preview'); // The single image display
+    const uploadPrompt = document.getElementById('upload-prompt');
+    const reUploadSection = document.getElementById('re-upload-section');
+    const analyzeButton = reUploadSection.querySelector('button');
+
+    function handleFile(file) {
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          imagePreview.src = e.target.result;
+          imagePreview.classList.remove('hidden');
+          uploadPrompt.classList.add('hidden');
+          reUploadSection.classList.remove('hidden');
+          uploadContainer.style.padding = '20px';
+          uploadContainer.style.borderStyle = 'solid';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    uploadContainer.addEventListener('click', (e) => { if (!uploadPrompt.classList.contains('hidden')) { fileInput.click(); } });
+    fileInput.addEventListener('change', () => { handleFile(fileInput.files[0]); });
+    uploadContainer.addEventListener('dragover', (e) => { e.preventDefault(); uploadContainer.classList.add('drag-over'); });
+    uploadContainer.addEventListener('dragleave', () => { uploadContainer.classList.remove('drag-over'); });
+    uploadContainer.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadContainer.classList.remove('drag-over');
+      handleFile(e.dataTransfer.files[0]);
+    });
+
+    analyzeButton.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) { alert("Please select an image first!"); return; }
+
+      // Visually indicate that processing has started
+      imagePreview.style.opacity = '0.5';
+      const originalSrc = imagePreview.src; // Save original src in case of error
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        const response = await fetch('http://127.0.0.1:8000/upload-image', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!response.ok) { throw new Error(`Server responded with status: ${response.status}`); }
+
+        const imageBlob = await response.blob();
+        const imageObjectURL = URL.createObjectURL(imageBlob);
+
+        // **THE KEY CHANGE**: Update the src of the SAME image element
+        imagePreview.src = imageObjectURL;
+        imagePreview.style.opacity = '1'; // Restore full opacity
+
+      } catch (error) {
+        console.error('Error:', error);
+        alert(`An error occurred: ${error.message}`);
+        imagePreview.src = originalSrc; // Restore original image on error
+        imagePreview.style.opacity = '1';
+      }
+    });
+  </script>
+</body>
+</html>
